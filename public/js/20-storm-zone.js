@@ -1502,16 +1502,18 @@ function szDraw() {
     if (sx > -dr.w - 100 && sx < cvW + 100 && sy > -dr.h - 100 && sy < cvH + 100) {
       // 던전 입구 시각화
       ctx.save();
-      ctx.strokeStyle = bd.locked ? '#4b5563' : bd.col;
-      ctx.lineWidth = 3;
-      ctx.fillStyle = bd.locked ? 'rgba(30,30,30,0.4)' : `${bd.col}22`;
+      ctx.strokeStyle = bd.locked ? '#6b7280' : bd.col;
+      ctx.lineWidth = 5;
+      ctx.fillStyle = bd.locked ? 'rgba(30,30,30,0.55)' : (bd.col + '44');
       ctx.fillRect(sx, sy, dr.w, dr.h);
       ctx.strokeRect(sx, sy, dr.w, dr.h);
       // 레이블
-      ctx.fillStyle = bd.locked ? '#6b7280' : bd.col;
-      ctx.font = 'bold 13px monospace';
+      ctx.shadowColor = bd.locked ? '#000' : bd.col;
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = bd.locked ? '#9ca3af' : '#fff';
+      ctx.font = 'bold 17px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText((bd.locked ? '🔒 ' : '⚔️ ') + bd.dir + '쪽 던전', sx + dr.w / 2, sy + dr.h / 2 + 5);
+      ctx.fillText((bd.locked ? '🔒 ' : '⚔️ ') + bd.dir + '쪽 던전', sx + dr.w / 2, sy + dr.h / 2 + 6);
       ctx.restore();
     }
     // 보스방
@@ -2121,6 +2123,19 @@ function szDrawMinimap(ctx, s, cvW, cvH) {
     ctx.fillStyle = '#4a7c2a';
     ctx.fillRect(mm.x + r.x * scaleX, mm.y + r.y * scaleY, r.w * scaleX, r.h * scaleY);
   });
+
+  // 던전 구역 사각형
+  for (const [id, bd] of Object.entries(SZ_BOSS_DEFS)) {
+    if (s.bossState[id] === 'dead') continue;
+    const dr = bd.dungeonRect;
+    ctx.save();
+    ctx.strokeStyle = bd.locked ? '#4b5563' : bd.col;
+    ctx.lineWidth = 1.5;
+    ctx.fillStyle = bd.locked ? 'rgba(30,30,30,0.5)' : (bd.col + '33');
+    ctx.fillRect(mm.x + dr.x * scaleX, mm.y + dr.y * scaleY, dr.w * scaleX, dr.h * scaleY);
+    ctx.strokeRect(mm.x + dr.x * scaleX, mm.y + dr.y * scaleY, dr.w * scaleX, dr.h * scaleY);
+    ctx.restore();
+  }
 
   // 보스 표시 (더 큰 점)
   for (const [id, bd] of Object.entries(SZ_BOSS_DEFS)) {
