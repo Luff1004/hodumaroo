@@ -239,7 +239,8 @@ function enterStormZone() {
     // 폭풍 지속 피해 (갑옷 없으면)
     stormDmgT: 0,
     hasStormArmor: (typeof eqArmor !== 'undefined' && (eqArmor === 'storm_worksuit' || eqArmor === 'storm_worksuit_ultimate')),
-    hasToxicAK: (typeof eqWepId !== 'undefined' && eqWepId === 'toxic_ak'),
+    hasSpecialWeapon: (function(){const w=typeof eqWepId!=='undefined'?eqWepId:'';return w==='fire_ak'||w==='electric_mp7'||w==='toxic_mf';}()),
+    specialWeaponCol: (function(){const w=typeof eqWepId!=='undefined'?eqWepId:'';return w==='fire_ak'?'#f97316':w==='electric_mp7'?'#fde047':w==='toxic_mf'?'#a3e635':'#6b7280';}()),
     // HP 재생 타이머 (3초=180프레임마다 2HP)
     regenT: 0,
 
@@ -1042,9 +1043,9 @@ function szFirePlayer() {
   }
   s.pAmmo--;
   const ang = s.pa;
-  // 독성AK 없으면 데미지 0 (맞춰도 피해 없음)
-  const dmg = s.hasToxicAK ? 18 : 0;
-  const col = s.hasToxicAK ? '#a855f7' : '#6b7280';
+  // 특효 무기(화염AK/전기MP7/독성MF) 없으면 데미지 0
+  const dmg = s.hasSpecialWeapon ? 18 : 0;
+  const col = s.specialWeaponCol;
   s.bullets.push({
     x: s.px, y: s.py,
     vx: Math.cos(ang) * 14,
@@ -1052,8 +1053,8 @@ function szFirePlayer() {
     r: 5, l: 180, en: false, dmg,
     col,
   });
-  if (!s.hasToxicAK && s.pFireT % 60 === 0) {
-    szSetMsg('☠️ 독성 AK가 없어 데미지가 없음!', 1200);
+  if (!s.hasSpecialWeapon && s.pFireT % 60 === 0) {
+    szSetMsg('⚠️ 특효 무기(화염AK·전기MP7·독성MF) 미장착: 데미지 없음!', 1200);
   }
   s.parts.push({ x: s.px + Math.cos(ang) * 20, y: s.py + Math.sin(ang) * 20, vx: Math.cos(ang) * 3, vy: Math.sin(ang) * 3, l: 6, col, r: 3 });
 }
@@ -2678,19 +2679,20 @@ function szDrawCaveHUD(ctx, s, cvW, cvH) {
 // ══════════════ 로비 헬기 ══════════════
 
 function updStormZoneHelicopter() {
-  const hasStormArmor = (typeof eqArmor !== 'undefined' && eqArmor === 'storm_worksuit');
-  const hasToxicAK    = (typeof eqWepId !== 'undefined' && eqWepId === 'toxic_ak');
+  const hasStormArmor = (typeof eqArmor !== 'undefined' && (eqArmor === 'storm_worksuit' || eqArmor === 'storm_worksuit_ultimate'));
+  const w = typeof eqWepId !== 'undefined' ? eqWepId : '';
+  const hasSpecialWep = w === 'fire_ak' || w === 'electric_mp7' || w === 'toxic_mf';
   const el = document.getElementById('stormZoneHeliBtnWrap');
   if (!el) return;
 
   if (hasStormArmor) {
     el.style.display = 'flex';
     const lbl = el.querySelector('.sz-heli-label');
-    if (hasToxicAK) {
+    if (hasSpecialWep) {
       lbl.textContent = '⚡ 폭풍구역 진입';
       lbl.style.color = '#a855f7';
     } else {
-      lbl.textContent = '⚡ 폭풍구역 진입 (독성AK 필요)';
+      lbl.textContent = '⚡ 폭풍구역 진입 (특효 무기 미장착)';
       lbl.style.color = '#f59e0b';
     }
   } else {

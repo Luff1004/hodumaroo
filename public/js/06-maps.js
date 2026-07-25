@@ -179,7 +179,7 @@ function isStormCleared(){
 function setWorld(w){
   if(w===2){
     // 폭풍구역은 맵 선택 아닌 헬기로만 진입
-    setMapMsg('⚡ 폭풍구역은 로비에서 헬기로만 진입할 수 있습니다 (폭풍 작업복 + 독성 AK 장착 필요)');
+    setMapMsg('⚡ 폭풍구역은 로비에서 헬기로만 진입 (폭풍 작업복 필요)');
     return;
   }
   if(w===3){
@@ -268,12 +268,11 @@ function updExtremeBtn(){
 }
 function confirmMapSelect(){
   if(!selMap)return;
-  // 월드2 진입 시 필수 장비 확인: 폭풍 작업복 + 독성 AK 장착 필수
+  // 월드2 진입 시 폭풍 작업복 필수 (특효 무기 없으면 데미지 0)
   if(curWorld===2){
-    const hasStormArmor=eqArmor==='storm_worksuit';
-    const hasToxicAK=eqWepId==='toxic_ak';
-    if(!hasStormArmor||!hasToxicAK){
-      setMapMsg('⚠️ 월드2 진입: 폭풍 작업복과 독성 AK를 장착해야 합니다');
+    const hasStormArmor=eqArmor==='storm_worksuit'||eqArmor==='storm_worksuit_ultimate';
+    if(!hasStormArmor){
+      setMapMsg('⚠️ 월드2 진입: 폭풍 작업복이 필요합니다');
       return;
     }
   }
