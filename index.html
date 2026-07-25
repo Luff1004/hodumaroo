@@ -140,6 +140,12 @@
       <span class="side-tab-txt">인벤토리</span>
     </button>
   </div>
+  <!-- 공지사항 버튼 -->
+  <button id="noticeBtn" class="notice-float-btn" onclick="openNoticeBoard()">
+    <span class="notice-btn-bell">🔔</span>
+    <span class="notice-btn-txt">공지사항</span>
+    <span class="notice-btn-badge" id="noticeBadge">NEW</span>
+  </button>
   <!-- 떠돌이 상인 (로비 배회, 테마 없는 예비용 폴백) -->
   <div id="merchantNpc" onclick="event.stopPropagation()" style="display:none;"></div>
   <!-- 상인 테마 연출: 바닥 + 배회하는 탈것/영체 (내용은 JS가 상인별로 채움) -->
@@ -980,6 +986,318 @@
     <button onclick="cancelReset()" style="width:100%;padding:10px 0;background:linear-gradient(135deg,#22c55e,#16a34a);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;">✅ 취소 (돌아가기)</button>
   </div>
 </div>
+<!-- ══ 공지사항 모달 ══ -->
+<div id="noticeBoardModal" onclick="if(event.target===this)closeNoticeBoard()">
+  <div class="notice-modal-inner">
+    <div class="notice-modal-header">
+      <div class="notice-modal-title">🔔 공지사항</div>
+      <button class="notice-close-btn" onclick="closeNoticeBoard()">✕</button>
+    </div>
+    <div class="notice-body">
+
+      <!-- 최신 업데이트 -->
+      <div class="notice-section">
+        <div class="notice-thumb">
+          <svg viewBox="0 0 680 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+            <defs>
+              <linearGradient id="ng1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1a0533"/><stop offset="50%" stop-color="#3b0764"/><stop offset="100%" stop-color="#4c0519"/></linearGradient>
+              <radialGradient id="ng1g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#a855f7" stop-opacity=".25"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+              <filter id="ng1blur"><feGaussianBlur stdDeviation="3"/></filter>
+            </defs>
+            <rect width="680" height="130" fill="url(#ng1)"/>
+            <!-- 번개 구름 배경 -->
+            <ellipse cx="100" cy="40" rx="70" ry="28" fill="#2d1b69" opacity=".8"/>
+            <ellipse cx="160" cy="32" rx="55" ry="22" fill="#3730a3" opacity=".7"/>
+            <ellipse cx="520" cy="38" rx="80" ry="30" fill="#1e1b4b" opacity=".9"/>
+            <ellipse cx="590" cy="28" rx="60" ry="24" fill="#312e81" opacity=".7"/>
+            <!-- 번개 -->
+            <polyline points="130,55 118,78 128,78 112,105" stroke="#fbbf24" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <polyline points="130,55 118,78 128,78 112,105" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round" opacity=".7"/>
+            <polyline points="555,52 540,76 553,76 534,108" stroke="#c084fc" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <polyline points="555,52 540,76 553,76 534,108" stroke="#fff" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".6"/>
+            <!-- 폭풍구역 텍스트 -->
+            <text x="340" y="52" text-anchor="middle" font-size="28" font-weight="900" fill="#fbbf24" opacity=".95" font-family="sans-serif">⚡ WORLD 2</text>
+            <text x="340" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#e879f9" font-family="sans-serif">폭풍구역 엔딩 시네마틱</text>
+            <text x="340" y="104" text-anchor="middle" font-size="11" fill="#c4b5fd" font-family="sans-serif">NEW  ·  특효 무기 3종  ·  월드2 진입 조건 변경</text>
+            <!-- NEW 배지 -->
+            <rect x="8" y="8" width="46" height="20" rx="10" fill="#dc2626"/>
+            <text x="31" y="21" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="sans-serif">NEW</text>
+            <!-- 무기 아이콘들 -->
+            <text x="30" y="100" font-size="22" font-family="sans-serif">⚔️</text>
+            <text x="58" y="100" font-size="22" font-family="sans-serif">🔫</text>
+            <text x="86" y="100" font-size="22" font-family="sans-serif">💣</text>
+            <text x="620" y="98" font-size="26" font-family="sans-serif">🌪️</text>
+          </svg>
+        </div>
+        <div class="notice-section-body">
+          <span class="notice-version-tag current">▶ 최신 업데이트 · 2025년 7월</span>
+          <div class="notice-update-title">🌪️ 월드2 &amp; 폭풍구역 엔딩 업데이트</div>
+          <div class="notice-item-list">
+            <div class="notice-item"><div class="notice-item-dot red"></div><span><b>월드2 진입 조건 변경</b> — 폭풍 작업복 착용 필수</span></div>
+            <div class="notice-item"><div class="notice-item-dot red"></div><span><b>특효 무기 3종 추가</b> — 월드2 전용 고위력 무기 (독성 AK 등)</span></div>
+            <div class="notice-item"><div class="notice-item-dot yellow"></div><span><b>폭풍구역 엔딩 시네마틱 완성</b> — 풀 퀄리티 3D 연출</span></div>
+            <div class="notice-item"><div class="notice-item-dot purple"></div><span>폭풍구역 동굴 미로 개선 &amp; 모바일 지원, 신규 몹·업적</span></div>
+            <div class="notice-item"><div class="notice-item-dot"></div><span>Transcendent 등급(虛空裂界) 강렬한 빨간색 이펙트 추가</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 백룸 업데이트 -->
+      <div class="notice-section">
+        <div class="notice-thumb">
+          <svg viewBox="0 0 680 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+            <defs>
+              <linearGradient id="ng2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2d2000"/><stop offset="50%" stop-color="#3d2b00"/><stop offset="100%" stop-color="#1a1500"/></linearGradient>
+            </defs>
+            <rect width="680" height="130" fill="url(#ng2)"/>
+            <!-- 백룸 벽지 패턴 (누런 격자) -->
+            <g opacity=".35">
+              <rect x="0" y="0" width="680" height="130" fill="none" stroke="#a16207" stroke-width=".5"/>
+              <line x1="0" y1="20" x2="680" y2="20" stroke="#92400e" stroke-width=".4"/>
+              <line x1="0" y1="40" x2="680" y2="40" stroke="#92400e" stroke-width=".4"/>
+              <line x1="0" y1="60" x2="680" y2="60" stroke="#92400e" stroke-width=".4"/>
+              <line x1="0" y1="80" x2="680" y2="80" stroke="#92400e" stroke-width=".4"/>
+              <line x1="0" y1="100" x2="680" y2="100" stroke="#92400e" stroke-width=".4"/>
+              <line x1="0" y1="120" x2="680" y2="120" stroke="#92400e" stroke-width=".4"/>
+              <line x1="60" y1="0" x2="60" y2="130" stroke="#92400e" stroke-width=".4"/>
+              <line x1="120" y1="0" x2="120" y2="130" stroke="#92400e" stroke-width=".4"/>
+              <line x1="180" y1="0" x2="180" y2="130" stroke="#92400e" stroke-width=".4"/>
+              <line x1="240" y1="0" x2="240" y2="130" stroke="#92400e" stroke-width=".4"/>
+              <line x1="300" y1="0" x2="300" y2="130" stroke="#92400e" stroke-width=".4"/>
+              <line x1="360" y1="0" x2="360" y2="130" stroke="#92400e" stroke-width=".4"/>
+              <line x1="420" y1="0" x2="420" y2="130" stroke="#92400e" stroke-width=".4"/>
+              <line x1="480" y1="0" x2="480" y2="130" stroke="#92400e" stroke-width=".4"/>
+              <line x1="540" y1="0" x2="540" y2="130" stroke="#92400e" stroke-width=".4"/>
+              <line x1="600" y1="0" x2="600" y2="130" stroke="#92400e" stroke-width=".4"/>
+              <line x1="640" y1="0" x2="640" y2="130" stroke="#92400e" stroke-width=".4"/>
+            </g>
+            <!-- 원근감 복도 -->
+            <polygon points="340,15 450,115 230,115" fill="none" stroke="#d97706" stroke-width="1.2" opacity=".5"/>
+            <polygon points="340,25 430,105 250,105" fill="none" stroke="#d97706" stroke-width=".7" opacity=".35"/>
+            <!-- 형광등 -->
+            <rect x="310" y="12" width="60" height="7" rx="3" fill="#fef3c7" opacity=".85"/>
+            <rect x="310" y="12" width="60" height="7" rx="3" fill="#fef3c7" opacity=".3" filter="url(#ng1blur)"/>
+            <line x1="340" y1="19" x2="340" y2="115" stroke="#fef3c7" stroke-width=".4" opacity=".2"/>
+            <!-- 텍스트 -->
+            <text x="340" y="54" text-anchor="middle" font-size="25" font-weight="900" fill="#fbbf24" font-family="monospace">THE BACKROOMS</text>
+            <text x="340" y="76" text-anchor="middle" font-size="13" fill="#fde68a" font-family="monospace">LEVEL FUN · 주차장 · 수영장 · 도시 · 갈대밭</text>
+            <text x="340" y="100" text-anchor="middle" font-size="11" fill="#a3a300" font-family="monospace">엔딩 5종 · 레이캐스팅 1인칭 탐험</text>
+            <text x="20" y="94" font-size="24" font-family="sans-serif">🚪</text>
+            <text x="630" y="94" font-size="22" font-family="monospace" fill="#fbbf24">???</text>
+          </svg>
+        </div>
+        <div class="notice-section-body">
+          <span class="notice-version-tag past">이전 업데이트</span>
+          <div class="notice-update-title">🚪 더 백룸스 대업데이트</div>
+          <div class="notice-item-list">
+            <div class="notice-item"><div class="notice-item-dot purple"></div><span><b>더 백룸스 추가</b> — 무한 레이캐스팅 1인칭 탐험, 5개 구역</span></div>
+            <div class="notice-item"><div class="notice-item-dot purple"></div><span><b>엔딩 5종</b> — 레벨별 완전히 다른 3D 시네마틱 연출</span></div>
+            <div class="notice-item"><div class="notice-item-dot"></div><span>백룸 엔티티 이미지 시스템 (로드 실패 시 절차적 그리기)</span></div>
+            <div class="notice-item"><div class="notice-item-dot"></div><span>모바일 터치 이동 컨트롤 추가</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 상인 업데이트 -->
+      <div class="notice-section">
+        <div class="notice-thumb">
+          <svg viewBox="0 0 680 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+            <defs>
+              <linearGradient id="ng3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#052e16"/><stop offset="50%" stop-color="#064e3b"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient>
+            </defs>
+            <rect width="680" height="130" fill="url(#ng3)"/>
+            <!-- 별 배경 -->
+            <circle cx="50" cy="20" r="1.2" fill="#6ee7b7" opacity=".7"/>
+            <circle cx="150" cy="35" r="1" fill="#a7f3d0" opacity=".6"/>
+            <circle cx="280" cy="15" r="1.5" fill="#6ee7b7" opacity=".5"/>
+            <circle cx="430" cy="25" r="1" fill="#a7f3d0" opacity=".7"/>
+            <circle cx="600" cy="18" r="1.2" fill="#6ee7b7" opacity=".6"/>
+            <circle cx="650" cy="40" r="1" fill="#a7f3d0" opacity=".5"/>
+            <!-- 상인 천막 -->
+            <polygon points="200,115 200,55 340,35 480,55 480,115" fill="#065f46" stroke="#10b981" stroke-width="1.5" opacity=".9"/>
+            <polygon points="200,55 340,35 480,55 340,60" fill="#047857" opacity=".8"/>
+            <!-- 천막 줄무늬 -->
+            <line x1="240" y1="55" x2="240" y2="115" stroke="#10b981" stroke-width=".8" opacity=".4"/>
+            <line x1="280" y1="47" x2="280" y2="115" stroke="#10b981" stroke-width=".8" opacity=".4"/>
+            <line x1="340" y1="35" x2="340" y2="115" stroke="#10b981" stroke-width="1" opacity=".5"/>
+            <line x1="400" y1="47" x2="400" y2="115" stroke="#10b981" stroke-width=".8" opacity=".4"/>
+            <line x1="440" y1="55" x2="440" y2="115" stroke="#10b981" stroke-width=".8" opacity=".4"/>
+            <!-- 상인 아이콘들 -->
+            <text x="295" y="92" font-size="28" font-family="sans-serif">🧙</text>
+            <text x="355" y="92" font-size="26" font-family="sans-serif">🎒</text>
+            <!-- 텍스트 -->
+            <text x="340" y="26" text-anchor="middle" font-size="20" font-weight="900" fill="#6ee7b7" font-family="sans-serif">떠돌이 상인 시스템</text>
+            <text x="90" y="75" text-anchor="middle" font-size="13" fill="#34d399" font-family="sans-serif">상인 7종</text>
+            <text x="590" y="75" text-anchor="middle" font-size="13" fill="#34d399" font-family="sans-serif">인벤토리</text>
+            <text x="340" y="118" text-anchor="middle" font-size="11" fill="#a7f3d0" font-family="sans-serif">일일 · 주간 · 메가 퀘스트</text>
+            <!-- 코인 -->
+            <text x="30" y="50" font-size="20" font-family="sans-serif">🪙</text>
+            <text x="620" y="50" font-size="20" font-family="sans-serif">📦</text>
+          </svg>
+        </div>
+        <div class="notice-section-body">
+          <span class="notice-version-tag past">이전 업데이트</span>
+          <div class="notice-update-title">🧙 떠돌이 상인 &amp; 퀘스트 시스템 업데이트</div>
+          <div class="notice-item-list">
+            <div class="notice-item"><div class="notice-item-dot green"></div><span><b>떠돌이 상인 7종</b> — 상인별 고유 테마 연출, 세바스찬 나포 이벤트</span></div>
+            <div class="notice-item"><div class="notice-item-dot green"></div><span><b>인벤토리 시스템</b> — 구매 아이템 보관, 인벤토리 탭 추가</span></div>
+            <div class="notice-item"><div class="notice-item-dot green"></div><span><b>퀘스트 3종 탭</b> — 일일 / 주간 / 메가 퀘스트</span></div>
+            <div class="notice-item"><div class="notice-item-dot"></div><span>데일리 보상 상자 — 24시간마다 코인/에너지 지급</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 이스터에그/유물 업데이트 -->
+      <div class="notice-section">
+        <div class="notice-thumb">
+          <svg viewBox="0 0 680 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+            <defs>
+              <linearGradient id="ng4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1c1917"/><stop offset="40%" stop-color="#2e1a00"/><stop offset="100%" stop-color="#1a0a2e"/></linearGradient>
+              <radialGradient id="eggGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fbbf24" stop-opacity=".4"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            </defs>
+            <rect width="680" height="130" fill="url(#ng4)"/>
+            <ellipse cx="340" cy="65" rx="160" ry="55" fill="url(#eggGlow)"/>
+            <!-- 별들 -->
+            <text x="15" y="30" font-size="12" font-family="sans-serif" opacity=".6">✨</text>
+            <text x="640" y="30" font-size="12" font-family="sans-serif" opacity=".6">✨</text>
+            <text x="30" y="105" font-size="10" font-family="sans-serif" opacity=".5">⭐</text>
+            <text x="620" y="105" font-size="10" font-family="sans-serif" opacity=".5">⭐</text>
+            <!-- 알 3개 -->
+            <ellipse cx="240" cy="75" rx="28" ry="35" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
+            <ellipse cx="240" cy="62" rx="12" ry="8" fill="#fbbf24" opacity=".3"/>
+            <ellipse cx="340" cy="70" rx="32" ry="40" fill="#4c1d95" stroke="#c084fc" stroke-width="2"/>
+            <ellipse cx="340" cy="56" rx="13" ry="9" fill="#c084fc" opacity=".4"/>
+            <text x="332" y="77" font-size="18" font-family="sans-serif">❓</text>
+            <ellipse cx="440" cy="75" rx="28" ry="35" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5"/>
+            <ellipse cx="440" cy="62" rx="12" ry="8" fill="#2dd4bf" opacity=".3"/>
+            <!-- 균열 효과 -->
+            <line x1="240" y1="58" x2="245" y2="70" stroke="#fbbf24" stroke-width="1.5" opacity=".7"/>
+            <line x1="437" y1="60" x2="443" y2="72" stroke="#2dd4bf" stroke-width="1.5" opacity=".7"/>
+            <!-- 텍스트 -->
+            <text x="340" y="20" text-anchor="middle" font-size="20" font-weight="900" fill="#fbbf24" font-family="sans-serif">이스터에그 39종 &amp; 유물 시스템</text>
+            <text x="340" y="122" text-anchor="middle" font-size="11" fill="#d97706" font-family="sans-serif">전용 직업 39종 · 히든 업적 37종 보상</text>
+            <!-- 유물 아이콘 -->
+            <text x="570" y="82" font-size="28" font-family="sans-serif">🏺</text>
+            <text x="80" y="82" font-size="26" font-family="sans-serif">🥚</text>
+          </svg>
+        </div>
+        <div class="notice-section-body">
+          <span class="notice-version-tag past">이전 업데이트</span>
+          <div class="notice-update-title">🥚 이스터에그 &amp; 유물 시스템 업데이트</div>
+          <div class="notice-item-list">
+            <div class="notice-item"><div class="notice-item-dot yellow"></div><span><b>이스터에그 39종</b> — 슬픈/무서운 10종 포함, 스토리 연출</span></div>
+            <div class="notice-item"><div class="notice-item-dot yellow"></div><span><b>이스터에그 전용 직업 39종</b></span></div>
+            <div class="notice-item"><div class="notice-item-dot yellow"></div><span><b>유물(Relics) 시스템</b> — 전투 중 발동 효과, 유물함 뽑기</span></div>
+            <div class="notice-item"><div class="notice-item-dot"></div><span>히든 업적 37종 아이템/무기/갑옷 보상, 무기칸 레어도 이펙트</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 펫/인챈트 업데이트 -->
+      <div class="notice-section">
+        <div class="notice-thumb">
+          <svg viewBox="0 0 680 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+            <defs>
+              <linearGradient id="ng5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f0728"/><stop offset="50%" stop-color="#1e0a4e"/><stop offset="100%" stop-color="#0a1628"/></linearGradient>
+              <radialGradient id="enchantGlow" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#a855f7" stop-opacity=".5"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            </defs>
+            <rect width="680" height="130" fill="url(#ng5)"/>
+            <ellipse cx="340" cy="55" rx="200" ry="70" fill="url(#enchantGlow)"/>
+            <!-- 인챈트 빛 기둥 -->
+            <rect x="320" y="0" width="40" height="130" fill="white" opacity=".04"/>
+            <rect x="330" y="0" width="20" height="130" fill="white" opacity=".06"/>
+            <!-- 별 파티클 -->
+            <circle cx="200" cy="30" r="2" fill="#e879f9" opacity=".8"/>
+            <circle cx="260" cy="55" r="1.5" fill="#c084fc" opacity=".7"/>
+            <circle cx="180" cy="80" r="2.5" fill="#f0abfc" opacity=".6"/>
+            <circle cx="480" cy="28" r="2" fill="#e879f9" opacity=".8"/>
+            <circle cx="510" cy="60" r="1.5" fill="#c084fc" opacity=".7"/>
+            <circle cx="500" cy="90" r="2" fill="#f0abfc" opacity=".6"/>
+            <circle cx="100" cy="50" r="1.5" fill="#a78bfa" opacity=".6"/>
+            <circle cx="580" cy="45" r="1.5" fill="#a78bfa" opacity=".6"/>
+            <!-- 인챈트 원형 -->
+            <circle cx="340" cy="62" r="42" fill="none" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="6,4" opacity=".7"/>
+            <circle cx="340" cy="62" r="30" fill="none" stroke="#c084fc" stroke-width="1" stroke-dasharray="3,6" opacity=".5"/>
+            <!-- 중앙 아이콘 -->
+            <text x="318" y="77" font-size="36" font-family="sans-serif">🔮</text>
+            <!-- 텍스트 -->
+            <text x="340" y="16" text-anchor="middle" font-size="19" font-weight="900" fill="#e879f9" font-family="sans-serif">펫 · 인챈트 · 플레이어 레벨</text>
+            <text x="130" y="110" text-anchor="middle" font-size="13" fill="#c084fc" font-family="sans-serif">🐣 알 39종</text>
+            <text x="340" y="120" text-anchor="middle" font-size="11" fill="#a78bfa" font-family="sans-serif">등급 140종+ · SOL'S RNG 스타일 시네마틱</text>
+            <text x="560" y="110" text-anchor="middle" font-size="13" fill="#c084fc" font-family="sans-serif">🌠 차원의 별</text>
+          </svg>
+        </div>
+        <div class="notice-section-body">
+          <span class="notice-version-tag past">이전 업데이트</span>
+          <div class="notice-update-title">🐣 펫 &amp; 인챈트 &amp; 플레이어 레벨 업데이트</div>
+          <div class="notice-item-list">
+            <div class="notice-item"><div class="notice-item-dot purple"></div><span><b>펫(반려동물) 시스템</b> — 드림코어 해금, 알 39종, 극악 확률 등급</span></div>
+            <div class="notice-item"><div class="notice-item-dot purple"></div><span><b>인챈트 시스템</b> — 등급 140종+, SOL'S RNG 스타일 시네마틱</span></div>
+            <div class="notice-item"><div class="notice-item-dot purple"></div><span><b>플레이어 레벨 &amp; 차원의 별 뽑기</b> 시스템</span></div>
+            <div class="notice-item"><div class="notice-item-dot"></div><span>시즌패스 (유료 잠금 시스템) · 월드2 기본 구성 추가</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 맵 확장 업데이트 -->
+      <div class="notice-section">
+        <div class="notice-thumb">
+          <svg viewBox="0 0 680 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+            <defs>
+              <linearGradient id="ng6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0c1a0c"/><stop offset="50%" stop-color="#1a2e1a"/><stop offset="100%" stop-color="#0a1a2e"/></linearGradient>
+              <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="#0f2d1a"/></linearGradient>
+            </defs>
+            <rect width="680" height="130" fill="url(#ng6)"/>
+            <!-- 별 -->
+            <circle cx="80" cy="15" r="1.2" fill="#fff" opacity=".7"/>
+            <circle cx="200" cy="25" r="1" fill="#fff" opacity=".5"/>
+            <circle cx="350" cy="10" r="1.5" fill="#fbbf24" opacity=".8"/>
+            <circle cx="500" cy="20" r="1" fill="#fff" opacity=".6"/>
+            <circle cx="620" cy="12" r="1.2" fill="#fff" opacity=".7"/>
+            <!-- 탑 실루엣 -->
+            <rect x="270" y="25" width="30" height="90" fill="#14532d" stroke="#22c55e" stroke-width="1"/>
+            <polygon points="270,25 285,5 300,25" fill="#166534" stroke="#22c55e" stroke-width="1"/>
+            <rect x="278" y="50" width="14" height="18" fill="#15803d"/>
+            <rect x="278" y="75" width="14" height="18" fill="#15803d"/>
+            <rect x="278" y="100" width="14" height="15" fill="#065f46"/>
+            <!-- 창문 -->
+            <rect x="282" y="53" width="4" height="5" fill="#fbbf24" opacity=".8"/>
+            <rect x="289" y="53" width="4" height="5" fill="#fbbf24" opacity=".8"/>
+            <rect x="282" y="78" width="4" height="5" fill="#fbbf24" opacity=".6"/>
+            <!-- 텐트 -->
+            <polygon points="380,115 380,65 420,55 460,65 460,115" fill="#7c2d12" stroke="#f97316" stroke-width="1.2"/>
+            <polygon points="380,65 420,55 460,65 420,70" fill="#9a3412"/>
+            <!-- 모닥불 -->
+            <text x="410" y="112" font-size="20" font-family="sans-serif">🔥</text>
+            <!-- 달 -->
+            <circle cx="580" cy="30" r="20" fill="#1e3a5f"/>
+            <circle cx="570" cy="24" r="16" fill="#0f2d1a"/>
+            <text x="556" y="38" font-size="18" font-family="sans-serif">🌙</text>
+            <!-- 텍스트 -->
+            <text x="340" y="48" text-anchor="middle" font-size="19" font-weight="900" fill="#4ade80" font-family="sans-serif">맵 확장 &amp; 시즌 이벤트</text>
+            <text x="285" y="130" text-anchor="middle" font-size="12" fill="#22c55e" font-family="sans-serif">무한의 탑</text>
+            <text x="420" y="130" text-anchor="middle" font-size="12" fill="#f97316" font-family="sans-serif">위험한 캠핑</text>
+            <text x="90" y="75" text-anchor="middle" font-size="13" fill="#86efac" font-family="sans-serif">보스 3종</text>
+            <text x="90" y="92" text-anchor="middle" font-size="11" fill="#6ee7b7" font-family="sans-serif">직업 2종 추가</text>
+          </svg>
+        </div>
+        <div class="notice-section-body">
+          <span class="notice-version-tag past">이전 업데이트</span>
+          <div class="notice-update-title">🗺️ 맵 확장 &amp; 시즌 이벤트 업데이트</div>
+          <div class="notice-item-list">
+            <div class="notice-item"><div class="notice-item-dot green"></div><span><b>무한의 탑</b> — 로그라이크 갈림길, 무한 층수, 전용 몬스터/유물</span></div>
+            <div class="notice-item"><div class="notice-item-dot green"></div><span><b>위험한 캠핑</b> — 낮/밤 생존, 채집/제작, 핫바, 손전등</span></div>
+            <div class="notice-item"><div class="notice-item-dot"></div><span>시즌 이벤트 6종 미니게임 (2개월 순환)</span></div>
+            <div class="notice-item"><div class="notice-item-dot"></div><span>신규 보스 3종, 업적/칭호 시스템, 신규 직업 2종</span></div>
+            <div class="notice-item"><div class="notice-item-dot"></div><span>모바일 터치 컨트롤 추가</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
 <!-- ══ 개발자 이스터에그 프리뷰 모달 ══ -->
 <div id="devEggPreviewModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:9800;align-items:center;justify-content:center;">
   <div style="background:#0f0a1e;border:2px solid #7c3aed;border-radius:16px;padding:18px;max-width:600px;width:92vw;max-height:80vh;overflow-y:auto;">

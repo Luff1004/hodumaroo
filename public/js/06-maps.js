@@ -559,3 +559,26 @@ function drawMP(){
   x.fillStyle='#1D9E75';x.beginPath();x.arc(200,195,7,0,Math.PI*2);x.fill();
   x.strokeStyle='#085041';x.lineWidth=1.5;x.stroke();
 }
+
+
+// ══════════════ 공지사항 ══════════════
+function openNoticeBoard(){
+  const m=document.getElementById('noticeBoardModal');
+  m.style.display='flex';
+  document.getElementById('noticeBadge').style.display='none';
+  try{localStorage.setItem('hd_notice_seen','1');}catch(e){}
+}
+function closeNoticeBoard(){
+  document.getElementById('noticeBoardModal').style.display='none';
+}
+(function initNoticeBadge(){
+  try{
+    if(!localStorage.getItem('hd_notice_seen')){
+      const b=document.getElementById('noticeBadge');
+      if(b) b.style.display='block';
+    } else {
+      const b=document.getElementById('noticeBadge');
+      if(b) b.style.display='none';
+    }
+  }catch(e){}
+})();
