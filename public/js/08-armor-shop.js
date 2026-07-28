@@ -270,7 +270,6 @@ function renderShop(){
         if(isBossWep){
           // 보스 클리어 잠금 표시
           const bossNames={sun:'THE SUN',machine:'MACHINE',bacteria:'BACTERIA',skeleton:'SKELETON',clock:'CLOCK',reanimation:'REANIMATION',kraken:'KRAKEN',symphony:'SYMPHONY',volcano:'VOLCANO',frost:'FROST EMPRESS',void:'VOID REAPER',
-            toxic_queen:'TOXIC QUEEN',iron_warden:'IRON WARDEN',plague_mother:'PLAGUE MOTHER',storm_reaver:'STORM REAVER',neon_specter:'NEON SPECTER',blood_colossus:'BLOOD COLOSSUS',abyss_leviathan:'ABYSS LEVIATHAN',gravity_rend:'GRAVITY REND',omega_zero:'OMEGA ZERO',
             event:'이벤트 상점',ev_cookwar:'요리전쟁',ev_garden:'봄맞이 텃밭 가꾸기',ev_treasure:'보물찾기 대회',ev_watermelon:'여름 수박격파 대회',ev_slingshot:'가을 사과 슬링샷 대회',ev_giftrhythm:'산타의 선물배달'};
           const lockDiv=document.createElement('div');lockDiv.style.cssText='font-size:9px;background:#1e1b4b;color:#a78bfa;padding:4px 6px;border-radius:6px;border:1px solid #4c1d95;text-align:center;margin-top:3px;';
           lockDiv.textContent='🔒 '+( bossNames[w.bossReward]||w.bossReward)+' 처치 보상';d.appendChild(lockDiv);
@@ -287,7 +286,6 @@ function renderShop(){
     // 보스 클리어 보상과 시즌 이벤트 보상은 같은 bossReward 필드를 공유하므로, 이벤트 id 목록으로 구분
     const EVENT_WEP_KEYS=['event','ev_cookwar','ev_garden','ev_treasure','ev_watermelon','ev_slingshot','ev_giftrhythm'];
     const bossNames={sun:'THE SUN',machine:'MACHINE',bacteria:'BACTERIA',skeleton:'SKELETON',clock:'CLOCK',reanimation:'REANIMATION',kraken:'KRAKEN',symphony:'SYMPHONY',volcano:'VOLCANO',frost:'FROST EMPRESS',void:'VOID REAPER',
-            toxic_queen:'TOXIC QUEEN',iron_warden:'IRON WARDEN',plague_mother:'PLAGUE MOTHER',storm_reaver:'STORM REAVER',neon_specter:'NEON SPECTER',blood_colossus:'BLOOD COLOSSUS',abyss_leviathan:'ABYSS LEVIATHAN',gravity_rend:'GRAVITY REND',omega_zero:'OMEGA ZERO',
             event:'이벤트 상점',ev_cookwar:'요리전쟁',ev_garden:'봄맞이 텃밭 가꾸기',ev_treasure:'보물찾기 대회',ev_watermelon:'여름 수박격파 대회',ev_slingshot:'가을 사과 슬링샷 대회',ev_giftrhythm:'산타의 선물배달'};
     const _rBdg={'rare':'<span style="font-size:7px;padding:1px 4px;border-radius:4px;background:#6366f1;color:#fff">RARE</span>','epic':'<span style="font-size:7px;padding:1px 4px;border-radius:4px;background:#a855f7;color:#fff">EPIC</span>','legendary':'<span style="font-size:7px;padding:1px 4px;border-radius:4px;background:#f59e0b;color:#fff">✨LEGEND</span>','mythic':'<span style="font-size:7px;padding:1px 4px;border-radius:4px;background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff">🌈MYTHIC</span>'};
     function _renderBossStyleWep(w,lockSuffix){

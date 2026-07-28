@@ -2039,14 +2039,6 @@ function fireWep(){
       // 지휘봉: 360도 + 무지개 48발
       doMelee(80,Math.PI*2);
       for(let i=0;i<48;i++){const a=i/48*Math.PI*2;buls.push({x:P.x,y:P.y,vx:Math.cos(a)*9,vy:Math.sin(a)*9,r:6,l:150,en:false,dmg:ws.dmg*.4,col:`hsl(${i*7.5},90%,65%)`});}
-    } else if(wsid==='blood_colossus_drop'){
-      // 거신의 파편: 참격 + 피의 파편 8방향
-      doMelee(85,Math.PI*.8);
-      for(let i=0;i<8;i++){const a=i/8*Math.PI*2;buls.push({x:P.x,y:P.y,vx:Math.cos(a)*8,vy:Math.sin(a)*8,r:6,l:110,en:false,dmg:18,col:'#991b1b'});}
-    } else if(wsid==='omega_zero_drop'){
-      // 오메가 파동: 360도 + 전방위 파동 62발
-      doMelee(90,Math.PI*2);
-      for(let i=0;i<62;i++){const a=i/62*Math.PI*2;buls.push({x:P.x,y:P.y,vx:Math.cos(a)*10,vy:Math.sin(a)*10,r:6,l:160,en:false,dmg:ws.dmg*.42,col:i%2===0?'#f8fafc':'#0f172a'});}
     } else {
       doMelee(55,Math.PI*.5);
     }
@@ -2258,39 +2250,6 @@ function fireWep(){
       zoms.forEach(z=>{if(!z.dead&&d2(z.x,z.y,vx,vy)<110**2){z.x+=(vx-z.x)*.12;z.y+=(vy-z.y)*.12;}});
       addExp(vx,vy,45,'#7c3aed');
     },220);
-  }
-  // ── 월드2 보스 클리어 전용 무기 특수 효과 ──
-  if(ws.id==='toxic_queen_drop'){
-    // 발사마다 소형 맹독 구름 생성
-    effs.push({type:'cloud',x:P.x+Math.cos(P.angle)*35,y:P.y+Math.sin(P.angle)*35,l:90,ml:90,r:32,dmgMult:1.2,dmgT:0});
-  }
-  if(ws.id==='iron_warden_drop'){
-    // 병렬 관통탄 2발 추가
-    for(let i=-1;i<=1;i+=2){const a=P.angle+i*.06;buls.push({x:P.x,y:P.y,vx:Math.cos(a)*(ws.spd||18),vy:Math.sin(a)*(ws.spd||18),r:4,l:130,en:false,dmg:8,pierce:true,col:'#94a3b8'});}
-  }
-  if(ws.id==='plague_mother_drop'){
-    // 폭발탄마다 독포자 구름 확산
-    effs.push({type:'cloud',x:P.x+Math.cos(P.angle)*40,y:P.y+Math.sin(P.angle)*40,l:100,ml:100,r:38,dmgMult:1,dmgT:0});
-  }
-  if(ws.id==='storm_reaver_drop'){
-    // 번개 파티클 플레어
-    for(let i=0;i<6;i++)parts.push({x:P.x,y:P.y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,l:14,ml:14,r:3,col:'#facc15'});
-  }
-  if(ws.id==='neon_specter_drop'){
-    // 글리치 잔상: 살짝 지연된 2연발
-    setTimeout(()=>{if(!running)return;fB(P.angle+(Math.random()-.5)*.08,(ws.dmg||26)*.6+(P.dmgB||0),ws);},70);
-  }
-  if(ws.id==='abyss_leviathan_drop'){
-    // 폭발+촉수 소환
-    const ang=P.angle;gTimeout(()=>{if(!running)return;for(let i=-2;i<=2;i++){buls.push({x:P.x,y:P.y,vx:Math.cos(ang+i*.15)*7,vy:Math.sin(ang+i*.15)*7,r:9,l:130,en:false,dmg:18,col:'#0e7490'});}},200);
-  }
-  if(ws.id==='gravity_rend_drop'){
-    // 착탄 지점 중력장: 주변 적 끌어당김
-    const gx=P.x+Math.cos(P.angle)*160,gy=P.y+Math.sin(P.angle)*160;
-    gTimeout(()=>{if(!running)return;
-      zoms.forEach(z=>{if(!z.dead&&d2(z.x,z.y,gx,gy)<130**2){z.x+=(gx-z.x)*.15;z.y+=(gy-z.y)*.15;}});
-      addExp(gx,gy,50,'#7c3aed');
-    },260);
   }
   // 신규 무기 특수 효과
   if(ws.explosive){
