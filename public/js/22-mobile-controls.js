@@ -143,7 +143,27 @@ function applyControlMode(){
     sz._mouseY = (clientY - rect.top) * scaleY;
   }
 
+  // 백룸 카메라 회전 (우측 화면 드래그)
+  let brCamTouchId = null, brCamLastX = 0;
+  window.brCamDeltaX = 0;
+  function brIsActive() {
+    return typeof br !== 'undefined' && br && typeof selMap !== 'undefined' && selMap && selMap.backroomsEngine;
+  }
+
   canvas.addEventListener('touchstart',e=>{
+    // 백룸 모드: 우측 절반 드래그 = 카메라 회전
+    if(brIsActive()){
+      e.preventDefault();
+      for(const t of e.changedTouches){
+        const rect=canvas.getBoundingClientRect();
+        if(t.clientX > rect.left + rect.width*0.45 && brCamTouchId===null){
+          brCamTouchId=t.identifier;
+          brCamLastX=t.clientX;
+          window.brCamDeltaX=0;
+        }
+      }
+      return;
+    }
     // 폭풍구역 모드: 오른쪽 터치 = 조준+발사
     if(typeof sz!=='undefined'&&sz&&sz.running){
       e.preventDefault();
@@ -166,6 +186,17 @@ function applyControlMode(){
     updateFree(t.clientX,t.clientY);
   },{passive:false});
   canvas.addEventListener('touchmove',e=>{
+    // 백룸 카메라 회전
+    if(brIsActive()){
+      for(const t of e.changedTouches){
+        if(t.identifier===brCamTouchId){
+          e.preventDefault();
+          window.brCamDeltaX = t.clientX - brCamLastX;
+          brCamLastX = t.clientX;
+        }
+      }
+      return;
+    }
     // 폭풍구역 조준 이동
     if(typeof sz!=='undefined'&&sz&&sz.running){
       for(const t of e.changedTouches){
@@ -179,6 +210,13 @@ function applyControlMode(){
     }
   },{passive:false});
   function endFree(e){
+    // 백룸 카메라 종료
+    if(brIsActive()){
+      for(const t of e.changedTouches){
+        if(t.identifier===brCamTouchId){ brCamTouchId=null; window.brCamDeltaX=0; }
+      }
+      return;
+    }
     // 폭풍구역 발사 종료
     if(typeof sz!=='undefined'&&sz&&sz.running){
       for(const t of e.changedTouches){

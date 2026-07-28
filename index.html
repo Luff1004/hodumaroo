@@ -530,16 +530,11 @@
       
   <div id="itemBar" style="position:fixed;bottom:60px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:50;pointer-events:auto;"></div>
 
-  <!-- ── 백룸 모바일 이동 컨트롤러 ── -->
-  <div id="brMobileControls" style="position:fixed;bottom:16px;left:16px;display:none;z-index:50;pointer-events:auto;">
-    <div style="display:grid;grid-template-columns:repeat(3,50px);gap:6px;width:162px;">
-      <div></div>
-      <button class="br-ctrl-btn" data-key="w" style="grid-column:2;">↑</button>
-      <div></div>
-      <button class="br-ctrl-btn" data-key="a">←</button>
-      <button class="br-ctrl-btn" data-key="s" style="grid-column:2;">↓</button>
-      <button class="br-ctrl-btn" data-key="d">→</button>
-    </div>
+  <!-- ── 백룸 모바일 이동 컨트롤러 (기존 D패드 – 폴백용으로 유지, 평소엔 숨김) ── -->
+  <div id="brMobileControls" style="display:none;"></div>
+  <!-- 백룸 우측 드래그 카메라 회전 안내 -->
+  <div id="brCamHint" style="position:fixed;right:12px;bottom:22px;display:none;z-index:51;pointer-events:none;text-align:center;color:rgba(255,255,255,.55);font-size:11px;line-height:1.4;">
+    <div style="font-size:22px;">👆</div>우측 드래그<br>카메라 회전
   </div>
 
   <div id="bossBar">

@@ -540,6 +540,16 @@ function updateBackroomsMode(){
   if(keys['a']){mx-=strX;my-=strY;}
   if(keys['arrowleft'])br.angle-=0.035;
   if(keys['arrowright'])br.angle+=0.035;
+  // 모바일 조이스틱: Y=앞뒤이동, X=카메라회전
+  if(typeof touchDX!=='undefined'&&(Math.abs(touchDX)>0.05||Math.abs(touchDY)>0.05)){
+    mx+=fwdX*(-touchDY);my+=fwdY*(-touchDY);
+    br.angle+=touchDX*0.05;
+  }
+  // 우측 드래그 카메라 회전 (프레임마다 delta 소비 후 초기화)
+  if(typeof window.brCamDeltaX!=='undefined'&&window.brCamDeltaX!==0){
+    br.angle+=window.brCamDeltaX*0.004;
+    window.brCamDeltaX=0;
+  }
   const mlen=Math.hypot(mx,my);
   if(mlen>0.0001){mx=mx/mlen*BR_SPEED;my=my/mlen*BR_SPEED;}
   const nx=br.px+mx;
@@ -2416,10 +2426,29 @@ function brDrawMinimap(){
 
 // ── 모바일 이동 컨트롤 ──
 function brShowMobileControls(){
+  if(typeof isMobileTouch==='undefined'||!isMobileTouch)return;
+  // 조이스틱 표시 (무기 없으므로 발사/재장전 버튼은 숨김)
+  const mc=document.getElementById('mobileControls');
+  if(mc)mc.style.display='block';
+  const fireBtn=document.getElementById('mobileFireBtn');
+  if(fireBtn)fireBtn.style.display='none';
+  const reloadBtn=document.getElementById('mobileReloadBtn');
+  if(reloadBtn)reloadBtn.style.display='none';
+  // 우측 화면 회전 안내 표시
+  const hint=document.getElementById('brCamHint');
+  if(hint)hint.style.display='block';
+  // 기존 D패드는 숨김
   const ctrl=document.getElementById('brMobileControls');
-  if(ctrl)ctrl.style.display='block';
+  if(ctrl)ctrl.style.display='none';
 }
 function brHideMobileControls(){
+  const mc=document.getElementById('mobileControls');
+  if(mc)mc.style.display='none';
+  if(typeof touchDX!=='undefined'){touchDX=0;touchDY=0;}
+  if(typeof resetJoystickKnob==='function')resetJoystickKnob();
+  if(typeof resetFreeJoystick==='function')resetFreeJoystick();
+  const hint=document.getElementById('brCamHint');
+  if(hint)hint.style.display='none';
   const ctrl=document.getElementById('brMobileControls');
   if(ctrl)ctrl.style.display='none';
 }

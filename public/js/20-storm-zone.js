@@ -182,6 +182,17 @@ function enterStormZone() {
   const wsBtn = document.getElementById('waveSpeedBtn');
   if (wsBtn) wsBtn.style.display = 'none';
 
+  // 모바일 조이스틱 표시
+  if (typeof isMobileTouch !== 'undefined' && isMobileTouch) {
+    const mc = document.getElementById('mobileControls');
+    if (mc) mc.style.display = 'block';
+    const fireBtn = document.getElementById('mobileFireBtn');
+    if (fireBtn) fireBtn.style.display = 'block';
+    const reloadBtn = document.getElementById('mobileReloadBtn');
+    if (reloadBtn) reloadBtn.style.display = 'block';
+    if (typeof applyControlMode === 'function') applyControlMode();
+  }
+
   // 업적 진입 기록 (폭풍 진입 업적만 직접 처리, 전체 checkAchievements 호출 금지)
   if (typeof achStats !== 'undefined') {
     achStats.stormEntries = (achStats.stormEntries || 0) + 1;
@@ -283,6 +294,9 @@ function exitStormZone(won) {
   sz.running = false;
   sz = null;
   szStopLoop();
+
+  // 모바일 조이스틱 숨기기
+  if (typeof hideMobileControls === 'function') hideMobileControls();
 
   // UI 복원
   document.getElementById('gameCanvas').style.display = 'none';
