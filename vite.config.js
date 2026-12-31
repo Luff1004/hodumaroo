@@ -22,6 +22,9 @@ function singleFilePlugin() {
       html = html.replace(/<script src="\/(js\/[^"]+)"><\/script>/g, (_, p) =>
         `<script>\n${fs.readFileSync(path.join(dist, p), 'utf8')}\n</script>`);
 
+      // /hodumaroo/ 아래에서 열리므로 앱 설정과 아이콘은 상대 경로로 변경
+      html = html.replace(/href="\/(manifest\.webmanifest|icon-\d+\.png)"/g, 'href="$1"');
+
       if (INLINE_AUDIO) {
         html = html.replace(/src="\/(assets\/[^"]+\.mp3)"/g, (_, p) =>
           `src="data:audio/mp3;base64,${fs.readFileSync(path.join(dist, p)).toString('base64')}"`);
